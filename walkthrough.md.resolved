@@ -1,0 +1,78 @@
+# ShopAgent AI — Build Walkthrough
+
+## What Was Built
+
+A complete full-stack **ShopAgent AI** application based on the Group5_DS_ShopAgent.pdf specification:
+
+### Backend (Node.js + Express + MongoDB)
+- **Server**: Express with CORS, routes for products and AI agent
+- **Database**: MongoDB with Mongoose, seeded with **12,013 products** from the CSV dataset
+- **Product API**: Full CRUD with search, filtering (category/price/rating), sorting, pagination, and comparison
+- **AI Agent**: POST endpoint that parses natural language queries, fetches matching products, and generates recommendations via Google Gemini API (with rule-based fallback)
+
+### Frontend (React + Vite)
+5 pages with premium dark-mode UI:
+
+| Page | Description |
+|------|-------------|
+| **HomePage** | Hero with search bar + budget input, 6 category cards from API, 4-step feature explainer |
+| **SearchResultsPage** | Product grid with sidebar filters (category, price range, rating), sort dropdown, pagination |
+| **ProductDetailPage** | Full product view with image, pricing, seller info, description, highlights, similar products |
+| **ComparePage** | Side-by-side table for up to 4 products with best-value badges (💰 Best Price, ⭐ Best Rated, 🏷️ Best Discount) |
+| **AgentPage** | Chat interface with AI assistant, suggestion chips, embedded product cards, typing indicator |
+
+### Key Components
+- **Navbar**: Sticky with search, compare badge counter, nav links
+- **ProductCard**: Reusable card with image, pricing, discount badge, compare button
+- **Footer**: Brand info, feature links, category links
+
+## Testing Results
+
+| Test | Result |
+|------|--------|
+| `GET /api/health` | ✅ Backend running |
+| `GET /api/products/categories` | ✅ 6 categories with subcategories returned |
+| `GET /api/products/search?q=cricket+bat&budget=500` | ✅ 25 cricket bat products found |
+| `POST /api/agent/recommend` | ✅ AI recommendations returned with top 5 products |
+| Database seed | ✅ 12,013 products imported across 6 categories |
+| Frontend build | ✅ Vite dev server running on port 5173 |
+
+## Bug Fix
+- **Agent search relevance**: Changed from `$or` to `$and` matching so queries like "cricket bat" return products matching BOTH words. Added stop word filtering to ignore words like "best", "top", "under".
+
+## Files Created
+
+### Backend (8 files)
+- [server.js](file:///d:/Study/Projects/Vishal%20Project_1/backend/server.js)
+- [config/db.js](file:///d:/Study/Projects/Vishal%20Project_1/backend/config/db.js)
+- [models/Product.js](file:///d:/Study/Projects/Vishal%20Project_1/backend/models/Product.js)
+- [controllers/productController.js](file:///d:/Study/Projects/Vishal%20Project_1/backend/controllers/productController.js)
+- [controllers/agentController.js](file:///d:/Study/Projects/Vishal%20Project_1/backend/controllers/agentController.js)
+- [routes/products.js](file:///d:/Study/Projects/Vishal%20Project_1/backend/routes/products.js)
+- [routes/agent.js](file:///d:/Study/Projects/Vishal%20Project_1/backend/routes/agent.js)
+- [scripts/seed.js](file:///d:/Study/Projects/Vishal%20Project_1/backend/scripts/seed.js)
+
+### Frontend (16 files)
+- [App.jsx](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/App.jsx)
+- [main.jsx](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/main.jsx)
+- [index.css](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/index.css)
+- [components/Navbar.jsx](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/components/Navbar.jsx)
+- [components/Footer.jsx](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/components/Footer.jsx)
+- [components/ProductCard.jsx](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/components/ProductCard.jsx)
+- [pages/HomePage.jsx](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/pages/HomePage.jsx)
+- [pages/SearchResultsPage.jsx](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/pages/SearchResultsPage.jsx)
+- [pages/ProductDetailPage.jsx](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/pages/ProductDetailPage.jsx)
+- [pages/ComparePage.jsx](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/pages/ComparePage.jsx)
+- [pages/AgentPage.jsx](file:///d:/Study/Projects/Vishal%20Project_1/frontend/src/pages/AgentPage.jsx)
+
+## How to Run
+
+```bash
+# Terminal 1: Backend
+cd backend && npm run dev
+
+# Terminal 2: Frontend
+cd frontend && npm run dev
+```
+
+Open http://localhost:5173 in your browser.

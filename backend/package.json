@@ -1,0 +1,19 @@
+{
+  "name": "shopagent-backend",
+  "version": "1.0.0",
+  "description": "ShopAgent AI - Smart Shopping Assistant Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "csv-parser": "^3.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "mongoose": "^8.5.0",
+    "@google/generative-ai": "^0.21.0"
+  }
+}
